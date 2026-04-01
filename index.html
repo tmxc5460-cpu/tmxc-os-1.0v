@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMXC OS Pro - 3D Visuals</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body {
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; color: white; overflow: hidden;
+        }
+
+        /* 3D TELEFON KASASI */
+        .phone-screen {
+            width: 360px; height: 740px;
+            background: url('https://w0.peakpx.com/wallpaper/401/805/HD-wallpaper-dark-abstract-dark-abstract-blue-lines.jpg') no-repeat center center;
+            background-size: cover;
+            border: 12px solid #222; border-radius: 50px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 255, 204, 0.1);
+        }
+
+        /* GERÇEK BATARYA VE DURUM ÇUBUĞU */
+        .status-bar { 
+            height: 44px; padding: 0 25px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+            font-size: 13px; font-weight: bold;
+        }
+
+        .battery-system { display: flex; align-items: center; gap: 8px; }
+        
+        /* 3D Kristal Batarya Tasarımı */
+        .bat-crystal {
+            width: 20px; height: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative; border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+        .bat-level {
+            position: absolute; bottom: 0; width: 100%; 
+            transition: all 0.5s ease;
+        }
+
+        /* UYGULAMA IZGARASI (3D İkonlar) */
+        .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; padding: 40px 20px; }
+        .app-icon { 
+            display: flex; flex-direction: column; align-items: center; 
+            cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .app-icon:hover { transform: translateY(-10px) scale(1.1); }
+
+        .icon-3d {
+            width: 70px; height: 70px;
+            background: linear-gradient(145deg, #2a2a2a, #151515);
+            border-radius: 20px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 30px;
+            box-shadow: 10px 10px 20px #0a0a0a, -5px -5px 15px #303030;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 8px;
+        }
+
+        /* DOCK (Glassmorphism) */
+        .dock {
+            position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 90%; height: 85px; 
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px); border-radius: 30px;
+            display: flex; justify-content: space-around; align-items: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tmxc-home {
+            width: 60px; height: 60px; background: #00ffcc;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            color: #000; font-weight: 900; font-size: 26px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.5);
+            transition: 0.3s;
+        }
+        .tmxc-home:hover { transform: rotate(180deg) scale(1.1); }
+
+        /* RENKLER */
+        .c-green { background: #2ecc71; box-shadow: 0 0 15px #2ecc71; }
+        .c-blue { background: #3498db; box-shadow: 0 0 15px #3498db; }
+        .c-yellow { background: #f1c40f; box-shadow: 0 0 15px #f1c40f; }
+
+    </style>
+</head>
+<body>
+
+    <div class="phone-screen">
+        <div class="status-bar">
+            <span id="clock">12:00</span>
+            <div class="battery-system">
+                <span id="bat-text">--%</span>
+                <div class="bat-crystal">
+                    <div id="bat-fill" class="bat-level"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-grid">
+            <div class="app-icon"> <div class="icon-3d">🛡️</div> <span class="app-name">Güvenlik</span> </div>
+            <div class="app-icon"> <div class="icon-3d">📸</div> <span class="app-name">Kamera</span> </div>
+            <div class="app-icon"> <div class="icon-3d">🎨</div> <span class="app-name">Temalar</span> </div>
+            <div class="app-icon"> <div class="icon-3d">🌐</div> <span class="app-name">Browser</span> </div>
+            <div class="app-icon"> <div class="icon-3d" style="color: #00ffcc">⚙️</div> <span class="app-name">Settings</span> </div>
+            <div class="app-icon"> <div class="icon-3d">📁</div> <span class="app-name">Files</span> </div>
+        </div>
+
+        <div class="dock">
+            <div class="app-icon" style="margin:0"><div class="icon-3d" style="width:55px;height:55px;margin:0">📞</div></div>
+            <div class="app-icon" style="margin:0"><div class="icon-3d" style="width:55px;height:55px;margin:0">💬</div></div>
+            <div class="tmxc-home">T</div>
+        </div>
+    </div>
+
+    <script>
+        // GERÇEK SAAT GÜNCELLEME
+        function updateClock() {
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').innerText = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // GERÇEK BATARYA SİSTEMİ
+        async function updateBattery() {
+            if ('getBattery' in navigator) {
+                const battery = await navigator.getBattery();
+                
+                const updateUI = () => {
+                    const level = battery.level * 100;
+                    const fill = document.getElementById('bat-fill');
+                    const text = document.getElementById('bat-text');
+                    
+                    text.innerText = Math.round(level) + "%";
+                    fill.style.height = level + "%";
+
+                    // Renk Mantığı (Yeşil > 60, Mavi > 25, Sarı < 25)
+                    fill.className = 'bat-level'; // Reset
+                    if (level > 60) fill.classList.add('c-green');
+                    else if (level > 25) fill.classList.add('c-blue');
+                    else fill.classList.add('c-yellow');
+                };
+
+                updateUI();
+                battery.addEventListener('levelchange', updateUI);
+            } else {
+                document.getElementById('bat-text').innerText = "Desteklenmiyor";
+            }
+        }
+        updateBattery();
+    </script>
+</body>
+</html>
